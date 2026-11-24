@@ -8,6 +8,7 @@ public class Resultados extends javax.swing.JFrame {
 
     public Resultados() {
         initComponents();
+        setLocationRelativeTo(null);
         coletarElementos();
         
         // O ícone personalizado aparece na janela principal do sistema e também na segunda janela Resultados.
@@ -15,13 +16,15 @@ public class Resultados extends javax.swing.JFrame {
     }
     
     private int idBotaoCapacidade = 0;
+    private int idTiposDeDados = 0;
+    private String idCapacidade = "";
     
     /*  Método chamado quando o usuário pressiona um dos botões de capacidade.
         Ele recebe uma referência ao botão pressionado, e o seu id.
         Ele altera a cor do botão pressionado, e dos outros botões,
         e atualiza as labels e as barras de progresso para exibir dados sobre cada algoritmo.
     */
-    public void selecionarBotaoCapacidade(javax.swing.JButton botaoSelecionado, int idBotaoCapacidade){
+    public void selecionarBotaoCapacidade(javax.swing.JButton botaoSelecionado, int idBotaoCapacidade, int idTiposDeDados){
         java.awt.Color corPadrao = new java.awt.Color(255,255,255);
         java.awt.Color corSelecionado = new java.awt.Color(0,180,80);
 
@@ -43,17 +46,54 @@ public class Resultados extends javax.swing.JFrame {
         }
         
         for (int i = 0; i < 5; i++){
-            if (Play.dados[i][offset] != 0)
-                atualizarBarra(i, (Play.dados[i][offset] / 1_000_000.0), idBotaoCapacidade);
-            else resetarBarra(i, (Play.dados[i][offset] / 1_000_000.0));
-          
-            if (Play.dados[i][offset + 1] != 0)
-                labels[i][0].setText(Long.toString(Play.dados[i][offset + 1]));
-            else labels[i][0].setText("-");
-            
-            if (Play.dados[i][offset + 2] != 0)
-                labels[i][1].setText(Long.toString(Play.dados[i][offset + 2]));
-            else labels[i][1].setText("-");
+            switch (idTiposDeDados) {
+                case 0:
+                    if (Play.dadosA[i][offset] != 0)
+                        atualizarBarra(i, (Play.dadosA[i][offset] / 1_000_000.0), idBotaoCapacidade);
+                    else resetarBarra(i, (Play.dadosA[i][offset] / 1_000_000.0));
+                    if (Play.dadosA[i][offset + 1] != 0)
+                        labels[i][0].setText(Long.toString(Play.dadosA[i][offset + 1]));
+                    else labels[i][0].setText("-");
+                    if (Play.dadosA[i][offset + 2] != 0)
+                        labels[i][1].setText(Long.toString(Play.dadosA[i][offset + 2]));
+                    else labels[i][1].setText("-");
+                    break;
+                case 1:
+                    if (Play.dadosC[i][offset] != 0)
+                        atualizarBarra(i, (Play.dadosC[i][offset] / 1_000_000.0), idBotaoCapacidade);
+                    else resetarBarra(i, (Play.dadosDup[i][offset] / 1_000_000.0));
+                    if (Play.dadosC[i][offset + 1] != 0)
+                        labels[i][0].setText(Long.toString(Play.dadosC[i][offset + 1]));
+                    else labels[i][0].setText("-");
+                    if (Play.dadosC[i][offset + 2] != 0)
+                        labels[i][1].setText(Long.toString(Play.dadosC[i][offset + 2]));
+                    else labels[i][1].setText("-");
+                    break;
+                case 2:
+                    if (Play.dadosD[i][offset] != 0)
+                        atualizarBarra(i, (Play.dadosD[i][offset] / 1_000_000.0), idBotaoCapacidade);
+                    else resetarBarra(i, (Play.dadosD[i][offset] / 1_000_000.0));
+                    if (Play.dadosD[i][offset + 1] != 0)
+                        labels[i][0].setText(Long.toString(Play.dadosD[i][offset + 1]));
+                    else labels[i][0].setText("-");
+                    if (Play.dadosD[i][offset + 2] != 0)
+                        labels[i][1].setText(Long.toString(Play.dadosD[i][offset + 2]));
+                    else labels[i][1].setText("-");
+                    break;
+                case 3:
+                    if (Play.dadosDup[i][offset] != 0)
+                        atualizarBarra(i, (Play.dadosDup[i][offset] / 1_000_000.0), idBotaoCapacidade);
+                    else resetarBarra(i, (Play.dadosDup[i][offset] / 1_000_000.0));
+                    if (Play.dadosDup[i][offset + 1] != 0)
+                        labels[i][0].setText(Long.toString(Play.dadosDup[i][offset + 1]));
+                    else labels[i][0].setText("-");
+                    if (Play.dadosDup[i][offset + 2] != 0)
+                        labels[i][1].setText(Long.toString(Play.dadosDup[i][offset + 2]));
+                    else labels[i][1].setText("-");
+                    break;
+                default:
+                    break;
+            }
         }
     }
     
@@ -128,6 +168,8 @@ public class Resultados extends javax.swing.JFrame {
         Capacidade1000000 = new javax.swing.JLabel();
         Capacidade500000 = new javax.swing.JLabel();
         Capacidade100000 = new javax.swing.JLabel();
+        TiposDeDados = new javax.swing.JLabel();
+        jComboBoxTiposDeDados = new javax.swing.JComboBox<>();
         jPanelResultados = new javax.swing.JPanel();
         TituloCapacidade1 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
@@ -227,46 +269,55 @@ public class Resultados extends javax.swing.JFrame {
         Capacidade100000.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         Capacidade100000.setText("100.000");
 
+        TiposDeDados.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        TiposDeDados.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        TiposDeDados.setText("Tipos de Dados:");
+        TiposDeDados.setPreferredSize(new java.awt.Dimension(78, 20));
+
+        jComboBoxTiposDeDados.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Aleatório", "Crescente", "Decrescente", "Duplicidade" }));
+        jComboBoxTiposDeDados.addActionListener(this::jComboBoxTiposDeDadosActionPerformed);
+
         javax.swing.GroupLayout jPanelCapacidadeLayout = new javax.swing.GroupLayout(jPanelCapacidade);
         jPanelCapacidade.setLayout(jPanelCapacidadeLayout);
         jPanelCapacidadeLayout.setHorizontalGroup(
             jPanelCapacidadeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanelCapacidadeLayout.createSequentialGroup()
-                .addGap(0, 56, Short.MAX_VALUE)
-                .addGroup(jPanelCapacidadeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanelCapacidadeLayout.createSequentialGroup()
-                        .addComponent(jButton1000, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton10000, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton100000, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton500000, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(6, 6, 6)
-                        .addComponent(jButton1000000, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanelCapacidadeLayout.createSequentialGroup()
-                        .addComponent(Capacidade1000, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(Capacidade10000, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(Capacidade100000, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(6, 6, 6)
-                        .addComponent(Capacidade500000, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(6, 6, 6)
-                        .addComponent(Capacidade1000000, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(0, 57, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanelCapacidadeLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(TituloCapacidade, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
+            .addGroup(jPanelCapacidadeLayout.createSequentialGroup()
+                .addGap(56, 56, 56)
+                .addGroup(jPanelCapacidadeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanelCapacidadeLayout.createSequentialGroup()
+                        .addComponent(TiposDeDados, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jComboBoxTiposDeDados, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(jPanelCapacidadeLayout.createSequentialGroup()
+                        .addComponent(jButton1000, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jButton10000, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jButton100000, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jButton500000, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE)
+                        .addGap(6, 6, 6)
+                        .addComponent(jButton1000000, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE))
+                    .addGroup(jPanelCapacidadeLayout.createSequentialGroup()
+                        .addComponent(Capacidade1000, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(Capacidade10000, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(Capacidade100000, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE)
+                        .addGap(6, 6, 6)
+                        .addComponent(Capacidade500000, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE)
+                        .addGap(6, 6, 6)
+                        .addComponent(Capacidade1000000, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE)))
+                .addGap(57, 57, 57))
         );
-
-        jPanelCapacidadeLayout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {Capacidade1000, Capacidade10000, Capacidade100000, Capacidade1000000, Capacidade500000, jButton1000, jButton10000, jButton100000, jButton1000000, jButton500000});
-
         jPanelCapacidadeLayout.setVerticalGroup(
             jPanelCapacidadeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanelCapacidadeLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(jPanelCapacidadeLayout.createSequentialGroup()
+                .addContainerGap()
                 .addComponent(TituloCapacidade, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanelCapacidadeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -283,6 +334,12 @@ public class Resultados extends javax.swing.JFrame {
                     .addComponent(jButton100000, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton10000, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton1000, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 12, Short.MAX_VALUE)
+                .addGroup(jPanelCapacidadeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(TiposDeDados, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanelCapacidadeLayout.createSequentialGroup()
+                        .addGap(1, 1, 1)
+                        .addComponent(jComboBoxTiposDeDados)))
                 .addContainerGap())
         );
 
@@ -635,24 +692,50 @@ public class Resultados extends javax.swing.JFrame {
     }//GEN-LAST:event_jButtonVoltarActionPerformed
     // São os botões que cada um tem o seu id e chamando o método selecionarBotaoCapacidade().
     private void jButton1000ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1000ActionPerformed
-        selecionarBotaoCapacidade(jButton1000, 1);
+        selecionarBotaoCapacidade(jButton1000, 1, idTiposDeDados);
+        this.idCapacidade = "jButton1000";
     }//GEN-LAST:event_jButton1000ActionPerformed
 
     private void jButton10000ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton10000ActionPerformed
-        selecionarBotaoCapacidade(jButton10000, 2);
+        selecionarBotaoCapacidade(jButton10000, 2, idTiposDeDados);
+        this.idCapacidade = "jButton10000";
     }//GEN-LAST:event_jButton10000ActionPerformed
 
     private void jButton100000ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton100000ActionPerformed
-        selecionarBotaoCapacidade(jButton100000, 3);
+        selecionarBotaoCapacidade(jButton100000, 3, idTiposDeDados);
+        this.idCapacidade = "jButton100000";
     }//GEN-LAST:event_jButton100000ActionPerformed
 
     private void jButton500000ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton500000ActionPerformed
-        selecionarBotaoCapacidade(jButton500000, 4);
+        selecionarBotaoCapacidade(jButton500000, 4, idTiposDeDados);
+        this.idCapacidade = "jButton500000";
     }//GEN-LAST:event_jButton500000ActionPerformed
 
     private void jButton1000000ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1000000ActionPerformed
-        selecionarBotaoCapacidade(jButton1000000, 5);
+        selecionarBotaoCapacidade(jButton1000000, 5, idTiposDeDados);
+        this.idCapacidade = "jButton1000000";
     }//GEN-LAST:event_jButton1000000ActionPerformed
+
+    private void jComboBoxTiposDeDadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxTiposDeDadosActionPerformed
+         idTiposDeDados = jComboBoxTiposDeDados.getSelectedIndex();
+        javax.swing.JButton botaoTipo = jButton1000;
+        if(idCapacidade.equals("jButton1000")){
+            botaoTipo = jButton1000;
+        }
+        else if(idCapacidade.equals("jButton10000")){
+            botaoTipo = jButton10000;
+        }
+        else if(idCapacidade.equals("jButton100000")){
+            botaoTipo = jButton100000;
+        }
+        else if(idCapacidade.equals("jButton500000")){
+            botaoTipo = jButton500000;
+        }
+        else if(idCapacidade.equals("jButton1000000")){
+            botaoTipo = jButton1000000;
+        }
+        selecionarBotaoCapacidade(botaoTipo, this.idBotaoCapacidade, this.idTiposDeDados);
+    }//GEN-LAST:event_jComboBoxTiposDeDadosActionPerformed
 
     public static void main(String args[]){
         /* Set the Nimbus look and feel */
@@ -682,6 +765,7 @@ public class Resultados extends javax.swing.JFrame {
     private javax.swing.JLabel Capacidade100000;
     private javax.swing.JLabel Capacidade1000000;
     private javax.swing.JLabel Capacidade500000;
+    private javax.swing.JLabel TiposDeDados;
     private javax.swing.JLabel TituloCapacidade;
     private javax.swing.JLabel TituloCapacidade1;
     private javax.swing.JButton jButton1000;
@@ -690,6 +774,7 @@ public class Resultados extends javax.swing.JFrame {
     private javax.swing.JButton jButton1000000;
     private javax.swing.JButton jButton500000;
     private javax.swing.JButton jButtonVoltar;
+    private javax.swing.JComboBox<String> jComboBoxTiposDeDados;
     private javax.swing.JLabel jLabelHeapSort;
     private javax.swing.JLabel jLabelInsertionSort;
     private javax.swing.JLabel jLabelMergeSort;

@@ -20,7 +20,7 @@ public class CLI {
     static int[] numeros;
     
     public static void main(String[] args) throws IOException {
-        // Foi criado o scanner.
+        
         boolean ativo = true;
         
         executandoUTF();
@@ -28,7 +28,7 @@ public class CLI {
         
         long[][] todosElementos = new long[5][15]; // Guarda os resultados como uma forma de matriz[5][15].
         // 5 linhas representam os 5 algoritmos e 15 colunas representam os resultados de cada capacidade de forma organizada.
-        
+        // Foi criado o scanner.
         Scanner sc = new Scanner(System.in);
         
         while(ativo){
@@ -102,7 +102,7 @@ public class CLI {
             // Executa o algoritmo escolhido pela chave para acessar o nome do método algoritmo.
             switch (opcao){
                 case 1 -> QuickSort.executar(matriz, capacidade, vetor);
-                case 2 -> MergeSort.executar(matriz, capacidade, vetor);
+                case 2 -> MergeSort.executar(matriz, capacidade, vetor, 1);
                 case 3 -> HeapSort.executar(matriz, capacidade, vetor);
                 case 4 -> TimSort.executar(matriz, capacidade, vetor);
                 case 5 -> InsertionSort.executar(matriz, capacidade, vetor);
@@ -190,7 +190,8 @@ public class CLI {
         }
         return arr;
     }
-    // Configura o programa para exibir corretamente caracteres especiais usando UTF-8 de forma manual nas saídas (out) e os erros (err).
+    /* Configura o programa para exibir corretamente caracteres especiais usando UTF-8 de forma manual 
+    nas saídas (out) e os erros (err).*/
     public static void executandoUTF(){
         System.setOut(new PrintStream(new FileOutputStream(FileDescriptor.out), true, StandardCharsets.UTF_8));
         System.setErr(new PrintStream(new FileOutputStream(FileDescriptor.err), true, StandardCharsets.UTF_8));

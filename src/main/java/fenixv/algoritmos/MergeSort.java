@@ -1,22 +1,34 @@
 package fenixv.algoritmos;
 
-// 2º DA ORDEM DE EXECUÇÃO (ID NA MATRIZ: 1)
-public class MergeSort {
+import fenixv.play.Play;
+import java.util.Random;
 
+public class MergeSort {
+    
     // As variaveis garantem o resultado no final da classe algoritmo.
     static int movimentacoes = 0; // Variável que armazena a quantidade de movimentações decorrer do método que pode deslocar ou trocar de posições.
     static int comparacoes = 0; // Variável que armazena a quantidade de elementos que são comparados durante a ordenação da lista.
 
-    public static long[][] executar(long[][] matriz, int quantidade, int[] vetor){
-        int[] listaInicial = new int[vetor.length]; // Um novo objeto é instanciado com tamanho exato de elementos dentro da Lista Inicial (vetor).
-
+    // Executa o algoritmo e armazena os resultados na matriz
+    public static long[][] executar(long[][] matriz, int quantidade, int[] vetor, int id) {
         movimentacoes = 0;
         comparacoes = 0;
 
-         // Iniciando a contagem usando o método nanoTime() em nano segundos.
+        
+        // Gera valores aleatório com id = 0 ou duplicados coom id = 3;
+        if(id == 0){
+            vetor  = Play.gerarVetorAleatorio(quantidade);
+        }
+        else if (id == 3) {
+            gerarDuplicidade(vetor, 30);
+        }
+
+        int[] listaInicial = vetor.clone();
+
+        // Iniciando a contagem usando o método nanoTime() em nano segundos.
         long inicio = System.nanoTime();
         // Executando o algoritmo de MergeSort.
-        mergeSort(vetor,  listaInicial, 0, vetor.length - 1);
+        mergeSort(vetor,  listaInicial, 0, vetor.length - 1, id);
         // Finalizando a contagem do tempo de execução.
         long fim = System.nanoTime();
         
@@ -27,7 +39,7 @@ public class MergeSort {
                 System.out.print(n + " ");
             }
         }
-        
+
         // Exibe os resultados obtidos durante a execução do algoritmo.
         // A quantidade de movimentações realizadas e a quantidade de comparações ao total.
         System.out.println();
@@ -56,67 +68,121 @@ public class MergeSort {
         return matriz;
     }
 
-    //Metodo MergeSort.
-    public static void mergeSort(int[] vetor, int[] listaInicial, int inicio, int fim){
-        // Verifica se o início é menor do que o fim para dividir.
-        if (inicio < fim) {
-            // Calcula o meio entre o início e o fim.
-            int meio = (inicio + fim) / 2;
+    // Gera uma quantidade de valores repetidos no vetor
+    public static void gerarDuplicidade(int[] vetor, int percentual) {
+        Random random = new Random();
+        int repetidos = vetor.length * percentual / 100;
+        int unicos = vetor.length - repetidos;
+        int[] valores = new int[unicos];
+        int i = 0;
 
-            // Ordena a primeira metade início até o meio.
-            mergeSort(vetor, listaInicial, inicio, meio);
-            
-            // Ordena a segunda metade meio até o fim..
-            mergeSort(vetor, listaInicial, meio + 1, fim);
+        // Preenche o vetor auxiliar com valores únicos
+        while (i < unicos) {
+            valores[i] = i + 1;
+            i++;
+        }
 
-            // Junta as duas metades.
-            insert(vetor, listaInicial, inicio, meio, fim);
+        // Insere valores repetidos no vetor principal
+        i = 0;
+        while (i < repetidos) {
+            int posicao = random.nextInt(unicos);
+            vetor[i] = valores[posicao];
+            i++;
+        }
+
+        // Insere os valores únicos restantes
+        i = repetidos;
+        while (i < vetor.length) {
+            vetor[i] = valores[i - repetidos];
+            i++;
+        }
+
+        // Embaralha os valores do vetor
+        embaralhar(vetor);
+    }
+
+    // Embaralha os elementos do vetor aleatoriamente
+    public static void embaralhar(int[] vetor) {
+        Random random = new Random();
+        int i = vetor.length - 1;
+
+        while (i > 0) {
+            int posicao = random.nextInt(i + 1);
+            int auxiliar = vetor[i];
+            vetor[i] = vetor[posicao];
+            vetor[posicao] = auxiliar;
+            i--;
         }
     }
 
-    public static void insert(int[] vetor, int[] listaInicial, int inicio, int meio, int fim){
+    // Divide o vetor em partes menores até chegar a elementos individuais
+    public static void mergeSort(int[] vetor, int[] listaInicial, int inicio, int fim, int id) {
+        if (inicio < fim) {
+            int meio = (inicio + fim) / 2;
+            mergeSort(vetor, listaInicial, inicio, meio, id);
+            mergeSort(vetor, listaInicial, meio + 1, fim, id);
 
-        // Copia os valores de vetor para Lista Inicial.
-        for(int k = inicio; k <= fim; k++){
-            listaInicial[k] = vetor[k];
+            // Junta as partes ordenadas
+            insert(vetor, listaInicial, inicio, meio, fim, id);
+        }
+    }
+
+    // Combina as partes do vetor respeitando a ordem escolhida
+    public static void insert(int[] vetor, int[] listaInicial, int inicio, int meio, int fim, int id) {
+        int i = inicio;
+        int j = meio + 1;
+        int k = inicio;
+
+        // Compara os elementos das duas partes
+        while (i <= meio && j <= fim) {
+            comparacoes++;
+
+            // ID 2: ordenação decrescente, do maior para o menor
+            if (id == 2) {
+                if (listaInicial[i] >= listaInicial[j]) {
+                    vetor[k] = listaInicial[i];
+                    i++;
+                } else {
+                    vetor[k] = listaInicial[j];
+                    j++;
+                }
+            } else {
+                // ordenação crescente ou aleatório, do menor para o maior
+                if (listaInicial[i] <= listaInicial[j]) {
+                    vetor[k] = listaInicial[i];
+                    i++;
+                } else {
+                    vetor[k] = listaInicial[j];
+                    j++;
+                }
+            }
+
+            movimentacoes++;
+            k++;
         }
 
-        // Define i como o início da primeira metade.
-        int i = inicio;
-        // Define j como o início da segunda metade.
-        int j = meio + 1;
+        // Copia os elementos restantes da primeira parte
+        while (i <= meio) {
+            vetor[k] = listaInicial[i];
+            movimentacoes++;
+            i++;
+            k++;
+        }
 
-        // Percorre os valores do início até o fim para ordena-las na ordem crescente.
-        for(int k = inicio; k <= fim; k++){
+        // Copia os elementos restantes da segunda parte
+        while (j <= fim) {
+            vetor[k] = listaInicial[j];
+            movimentacoes++;
+            j++;
+            k++;
+        }
 
-            // Verifica se a primeira metade acabou.
-            if(i > meio){
-                vetor[k] = listaInicial[j++];
-                movimentacoes++;
-
-            }
-            // Verifica se a segunda metade acabou.
-            else if (j > fim){
-                vetor[k] = listaInicial[i++];
-                movimentacoes++;
-
-            }
-            // Caso contrário. vai comparar os valores.
-            else{
-                comparacoes++;
-
-                // Verifica se o índice i é menor ou igual índice j.
-                if(listaInicial[i] <= listaInicial[j]){
-                    vetor[k] = listaInicial[i++];
-                    movimentacoes++;
-
-                }
-                // Se o índice j for menor, coloca ele no vetor.
-                else{
-                    vetor[k] = listaInicial[j++];
-                    movimentacoes++;
-                }
-            }
+        // Atualiza a lista auxiliar com os valores ordenados
+        i = inicio;
+        while (i <= fim) {
+            listaInicial[i] = vetor[i];
+            movimentacoes++;
+            i++;
         }
     }
 }

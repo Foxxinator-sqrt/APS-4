@@ -59,7 +59,7 @@ public class TimSort {
     }
 
     // Ordena pequenos trechos do vetor usando o método de inserção.
-// Os elementos maiores são deslocados para a direita até encontrar a posição correta.
+   // Os elementos maiores são deslocados para a direita até encontrar a posição correta.
     public static void insercao(int[] v, int inicio, int fim) {
 
         for (int i = inicio + 1; i <= fim; i++) {

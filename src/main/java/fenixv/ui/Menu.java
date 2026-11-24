@@ -10,26 +10,29 @@ public class Menu extends javax.swing.JFrame {
 
     public Menu() {
         initComponents();
-        
+        setLocationRelativeTo(null);
         // O ícone personalizado aparece na janela principal do sistema e também na segunda janela Resultados.
         setIconImage(new javax.swing.ImageIcon(getClass().getResource("/imagens/icone.png")).getImage());
 
-        // Se o usuário esquecer de selecionar o algoritmo e/ou a capacidade, a mensagem de erro deve aparecer na interface gráfica, avisando o que está faltando.
+        /* Se o usuário esquecer de selecionar o algoritmo e/ou a capacidade, a mensagem de erro 
+        deve aparecer na interface gráfica, avisando o que está faltando.*/
         // Se ele selecionar tudo corretamente, a mensagem deve ficar escondida novamente.
         jLabelMensagemErro.setVisible(false);
     }
-    
+
     private int idBotaoAlgoritmo = 0;
     private int idBotaoCapacidade = 0;
-    
+    private int idTiposDeDados = 0;
+    private long[][] matriz;
+
     /*  Esse método é usado por todos os botões de algoritmo.
         Ele recebe a referencia ao botão pressionado, e o seu id.
         Usando esses parametros para alterar a cor do botão,
         e armazenar o valor do botão selecionado, respectivamente.
-    */
-    public void selecionarBotaoAlgoritimos(javax.swing.JButton botaoSelecionado, int idBotaoAlgoritimo){
-        java.awt.Color corPadrao = new java.awt.Color(255,255,255);
-        java.awt.Color corSelecionado = new java.awt.Color(0,180,80);
+     */
+    public void selecionarBotaoAlgoritimos(javax.swing.JButton botaoSelecionado, int idBotaoAlgoritimo) {
+        java.awt.Color corPadrao = new java.awt.Color(255, 255, 255);
+        java.awt.Color corSelecionado = new java.awt.Color(0, 180, 80);
 
         jButtonQuickSort.setBackground(corPadrao);
         jButtonMergeSort.setBackground(corPadrao);
@@ -40,14 +43,14 @@ public class Menu extends javax.swing.JFrame {
         botaoSelecionado.setBackground(corSelecionado);
         this.idBotaoAlgoritmo = idBotaoAlgoritimo;
     }
-    
+
     /*  Esse método é usado por todos os botões de capacidade.
         Assim como o metodo acima, recebe uma referencia ao botão que foi ativado, e seu id.
         Usando esses parâmetros para alterar a cor do botão, e determinar o valor da capacidade selecionada.
-    */
-    public void selecionarBotaoCapacidade(javax.swing.JButton botaoSelecionado, int idBotaoCapacidade){
-        java.awt.Color corPadrao = new java.awt.Color(255,255,255);
-        java.awt.Color corSelecionado = new java.awt.Color(0,180,80);
+     */
+    public void selecionarBotaoCapacidade(javax.swing.JButton botaoSelecionado, int idBotaoCapacidade) {
+        java.awt.Color corPadrao = new java.awt.Color(255, 255, 255);
+        java.awt.Color corSelecionado = new java.awt.Color(0, 180, 80);
 
         jButton1000.setBackground(corPadrao);
         jButton10000.setBackground(corPadrao);
@@ -55,73 +58,125 @@ public class Menu extends javax.swing.JFrame {
         jButton500000.setBackground(corPadrao);
         jButton1000000.setBackground(corPadrao);
 
-        switch (idBotaoCapacidade){
-            case 1 -> idBotaoCapacidade = 1000;
-            case 2 -> idBotaoCapacidade = 10000;
-            case 3 -> idBotaoCapacidade = 100000;
-            case 4 -> idBotaoCapacidade = 500000;
-            case 5 -> idBotaoCapacidade = 1000000;
+        switch (idBotaoCapacidade) {
+            case 1 ->
+                idBotaoCapacidade = 1000;
+            case 2 ->
+                idBotaoCapacidade = 10000;
+            case 3 ->
+                idBotaoCapacidade = 100000;
+            case 4 ->
+                idBotaoCapacidade = 500000;
+            case 5 ->
+                idBotaoCapacidade = 1000000;
         }
 
         botaoSelecionado.setBackground(corSelecionado);
         this.idBotaoCapacidade = idBotaoCapacidade;
     }
-    
+
     /*  Método chamado quando o botão "Run" é pressionado.
         Ele usa as variaveis idBotaoAlgoritmo e idBotaoCapacidade para
         Determinar qual função de ordenação deve ser chamada, e com qual capacidade,
         alem de atualizar as labels com os dados do algoritmo executado. */
-    public void executarRun(int idBotaoAlgoritmo, int idBotaoCapacidade){
-        if(idBotaoAlgoritmo != 0 && idBotaoCapacidade != 0){
+    public void executarRun(int idBotaoAlgoritmo, int idBotaoCapacidade, int idTiposDeDados) {
+        if (idBotaoAlgoritmo != 0 && idBotaoCapacidade != 0) {
             jLabelMensagemErro.setVisible(false);
             
+            switch (idTiposDeDados) {
+                case 0:
+                    matriz = Play.dadosA;
+                    break;
+                case 1:
+                    matriz = Play.dadosC;
+                    break;
+                case 2:
+                    matriz = Play.dadosD;
+                    break;
+                case 3: 
+                    matriz = Play.dadosDup;
+                    break;
+                default:
+                    break;
+            }
+
             // Executa o algoritmo selecionado pelo usuário.
             int[] vetor = Play.gerarVetor(idBotaoCapacidade);
-            switch (idBotaoAlgoritmo){
+            switch (idBotaoAlgoritmo) {
                 case 1 -> {
-                    QuickSort.executar(Play.dados, idBotaoCapacidade, vetor);
+                    QuickSort.executar(matriz, idBotaoCapacidade, vetor);
                     jLabelNomeResultado.setText("QuickSort");
                 }
                 case 2 -> {
-                    MergeSort.executar(Play.dados, idBotaoCapacidade, vetor);
+                    MergeSort.executar(matriz, idBotaoCapacidade, vetor, idTiposDeDados);
                     jLabelNomeResultado.setText("MergeSort");
                 }
                 case 3 -> {
-                    HeapSort.executar(Play.dados, idBotaoCapacidade, vetor);
+                    HeapSort.executar(matriz, idBotaoCapacidade, vetor);
                     jLabelNomeResultado.setText("HeapSort");
                 }
                 case 4 -> {
-                    TimSort.executar(Play.dados, idBotaoCapacidade, vetor);
+                    TimSort.executar(matriz, idBotaoCapacidade, vetor);
                     jLabelNomeResultado.setText("TimSort");
                 }
                 case 5 -> {
-                    InsertionSort.executar(Play.dados, idBotaoCapacidade, vetor);
+                    InsertionSort.executar(matriz, idBotaoCapacidade, vetor);
                     jLabelNomeResultado.setText("InsertionSort");
                 }
             }
-            
+
             int offset = 0;
-            switch (idBotaoCapacidade){
-                case 10000 -> offset = 3;
-                case 100000 -> offset = 6;
-                case 500000 -> offset = 9;
-                case 1000000 -> offset = 12;
+            switch (idBotaoCapacidade) {
+                case 10000 ->
+                    offset = 3;
+                case 100000 ->
+                    offset = 6;
+                case 500000 ->
+                    offset = 9;
+                case 1000000 ->
+                    offset = 12;
             }
-            
+
             // Atualiza as labels com os dados resultantes.
+            // Aqui também vai salvar as informações na matriz exata de acordo com tipo de dados escolhido.
             jLabelCapacidadeResultado.setText(Integer.toString(idBotaoCapacidade));
-            double tempo = (double) Play.dados[idBotaoAlgoritmo - 1][offset] / 1_000_000.0;
-            jLabelTempoResultado.setText(String.format("%.3fms%n", tempo));
-            jLabelMovimentacoesResultado.setText(Long.toString(Play.dados[idBotaoAlgoritmo - 1][offset + 1]));
-            jLabelComparacoesResultado.setText(Long.toString(Play.dados[idBotaoAlgoritmo - 1][offset + 2]));
+            switch (idTiposDeDados) {
+                case 0 -> {
+                    double tempo = (double) Play.dadosA[idBotaoAlgoritmo - 1][offset] / 1_000_000.0;
+                    jLabelTempoResultado.setText(String.format("%.3fms%n", tempo));
+                    jLabelMovimentacoesResultado.setText(Long.toString(Play.dadosA[idBotaoAlgoritmo - 1][offset + 1]));
+                    jLabelComparacoesResultado.setText(Long.toString(Play.dadosA[idBotaoAlgoritmo - 1][offset + 2]));
+                }
+                case 1 -> {
+                    double tempo = (double) Play.dadosC[idBotaoAlgoritmo - 1][offset] / 1_000_000.0;
+                    jLabelTempoResultado.setText(String.format("%.3fms%n", tempo));
+                    jLabelMovimentacoesResultado.setText(Long.toString(Play.dadosC[idBotaoAlgoritmo - 1][offset + 1]));
+                    jLabelComparacoesResultado.setText(Long.toString(Play.dadosC[idBotaoAlgoritmo - 1][offset + 2]));
+                }
+                case 2 -> {
+                    double tempo = (double) Play.dadosD[idBotaoAlgoritmo - 1][offset] / 1_000_000.0;
+                    jLabelTempoResultado.setText(String.format("%.3fms%n", tempo));
+                    jLabelMovimentacoesResultado.setText(Long.toString(Play.dadosD[idBotaoAlgoritmo - 1][offset + 1]));
+                    jLabelComparacoesResultado.setText(Long.toString(Play.dadosD[idBotaoAlgoritmo - 1][offset + 2]));
+                }
+                case 3 -> {
+                    double tempo = (double) Play.dadosDup[idBotaoAlgoritmo - 1][offset] / 1_000_000.0;
+                    jLabelTempoResultado.setText(String.format("%.3fms%n", tempo));
+                    jLabelMovimentacoesResultado.setText(Long.toString(Play.dadosDup[idBotaoAlgoritmo - 1][offset + 1]));
+                    jLabelComparacoesResultado.setText(Long.toString(Play.dadosDup[idBotaoAlgoritmo - 1][offset + 2]));
+                }
+            }
+
+        } else {
+            jLabelMensagemErro.setVisible(true);
         }
-        else jLabelMensagemErro.setVisible(true);
     }
-    
+
     // Faz que cores selecionadas voltem para suas cores originais e os ids BotaoAlgoritmo e a capacidade seja 0.
-    // Quando clica o botão de cancelar, se clicar no botão run logo depois, aparece a mensagem de erro até selecionar os dois botões.
-    public void executarCancelar(){
-        java.awt.Color corPadrao = new java.awt.Color(255,255,255);
+    /* Quando clica o botão de cancelar, se clicar no botão run logo depois, aparece 
+    a mensagem de erro até selecionar os dois botões.*/
+    public void executarCancelar() {
+        java.awt.Color corPadrao = new java.awt.Color(255, 255, 255);
 
         jButtonQuickSort.setBackground(corPadrao);
         jButtonMergeSort.setBackground(corPadrao);
@@ -171,6 +226,8 @@ public class Menu extends javax.swing.JFrame {
         Capacidade10000 = new javax.swing.JLabel();
         Capacidade1000 = new javax.swing.JLabel();
         TituloCapacidade = new javax.swing.JLabel();
+        jComboBoxTiposDeDados = new javax.swing.JComboBox<>();
+        TiposDeDados = new javax.swing.JLabel();
         jPanelResultados = new javax.swing.JPanel();
         jButtonResultados = new javax.swing.JButton();
         jButtonCancelar = new javax.swing.JButton();
@@ -309,6 +366,14 @@ public class Menu extends javax.swing.JFrame {
         TituloCapacidade.setText("Capacidade");
         TituloCapacidade.setPreferredSize(new java.awt.Dimension(78, 20));
 
+        jComboBoxTiposDeDados.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Aleatório", "Crescente", "Decrescente", "Duplicidade" }));
+        jComboBoxTiposDeDados.addActionListener(this::jComboBoxTiposDeDadosActionPerformed);
+
+        TiposDeDados.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        TiposDeDados.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        TiposDeDados.setText("Tipos de Dados:");
+        TiposDeDados.setPreferredSize(new java.awt.Dimension(78, 20));
+
         javax.swing.GroupLayout PainelAlgoritmosLayout = new javax.swing.GroupLayout(PainelAlgoritmos);
         PainelAlgoritmos.setLayout(PainelAlgoritmosLayout);
         PainelAlgoritmosLayout.setHorizontalGroup(
@@ -347,6 +412,10 @@ public class Menu extends javax.swing.JFrame {
                         .addComponent(jButtonTimSort, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jButtonInsertionSort, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, PainelAlgoritmosLayout.createSequentialGroup()
+                        .addComponent(TiposDeDados, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jComboBoxTiposDeDados, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.LEADING, PainelAlgoritmosLayout.createSequentialGroup()
                         .addComponent(QuickSortLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -398,7 +467,11 @@ public class Menu extends javax.swing.JFrame {
                     .addComponent(jButton100000, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton500000, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton1000000, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(26, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addGroup(PainelAlgoritmosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jComboBoxTiposDeDados, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(TiposDeDados, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(17, Short.MAX_VALUE))
         );
 
         jPanelResultados.setBackground(new java.awt.Color(255, 255, 255));
@@ -560,7 +633,7 @@ public class Menu extends javax.swing.JFrame {
                     .addComponent(jButtonCancelar))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jPanelResultadosAlgoritmo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 26, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 38, Short.MAX_VALUE)
                 .addComponent(jLabelMensagemErro)
                 .addContainerGap())
         );
@@ -580,7 +653,7 @@ public class Menu extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(PainelAlgoritmos, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(PainelAlgoritmos, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanelResultados, javax.swing.GroupLayout.PREFERRED_SIZE, 233, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(8, 8, 8))
@@ -589,8 +662,8 @@ public class Menu extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    
     // Eventos dos botões, responsáveis por executar cada ação.
+    // Cada bbotão tem seu próprio id.
     private void jButtonQuickSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonQuickSortActionPerformed
         selecionarBotaoAlgoritimos(jButtonQuickSort, 1);
     }//GEN-LAST:event_jButtonQuickSortActionPerformed
@@ -630,7 +703,7 @@ public class Menu extends javax.swing.JFrame {
     private void jButton1000000ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1000000ActionPerformed
         selecionarBotaoCapacidade(jButton1000000, 5);
     }//GEN-LAST:event_jButton1000000ActionPerformed
-
+    // Esse botão abre a segunda janela.
     private void jButtonResultadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonResultadosActionPerformed
         Resultados tela = new Resultados();
         tela.setVisible(true);
@@ -638,13 +711,17 @@ public class Menu extends javax.swing.JFrame {
     }//GEN-LAST:event_jButtonResultadosActionPerformed
 
     private void jButtonRunActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonRunActionPerformed
-        executarRun(idBotaoAlgoritmo, idBotaoCapacidade);
+        executarRun(idBotaoAlgoritmo, idBotaoCapacidade, idTiposDeDados);
     }//GEN-LAST:event_jButtonRunActionPerformed
 
     private void jButtonCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCancelarActionPerformed
         executarCancelar();
     }//GEN-LAST:event_jButtonCancelarActionPerformed
-    
+
+    private void jComboBoxTiposDeDadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxTiposDeDadosActionPerformed
+        this.idTiposDeDados = jComboBoxTiposDeDados.getSelectedIndex();
+    }//GEN-LAST:event_jComboBoxTiposDeDadosActionPerformed
+
     public static void init() throws IOException {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
@@ -679,6 +756,7 @@ public class Menu extends javax.swing.JFrame {
     private javax.swing.JPanel PainelAlgoritmos;
     private javax.swing.JLabel QuickSortLabel;
     private javax.swing.JLabel TimSortLabel;
+    private javax.swing.JLabel TiposDeDados;
     private javax.swing.JLabel TituloCapacidade;
     private javax.swing.JLabel TituloMenu;
     private javax.swing.JButton jButton1000;
@@ -694,6 +772,7 @@ public class Menu extends javax.swing.JFrame {
     private javax.swing.JButton jButtonResultados;
     private javax.swing.JButton jButtonRun;
     private javax.swing.JButton jButtonTimSort;
+    private javax.swing.JComboBox<String> jComboBoxTiposDeDados;
     private javax.swing.JLabel jLabelCapacidade;
     private javax.swing.JLabel jLabelCapacidadeResultado;
     private javax.swing.JLabel jLabelComparacoes;

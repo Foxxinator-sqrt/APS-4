@@ -9,17 +9,28 @@ import java.io.FileDescriptor;
 import java.io.FileOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
+import java.util.Random;
 
 public class Play
 {
     public static int[] numeros;
-    public static long[][] dados;
+    // Uma matriz de Aleatório
+    public static long[][] dadosA;
+    // Uma matriz de Crescente
+    public static long[][] dadosC;
+    // Uma matriz de Decrescente
+    public static long[][] dadosD;
+    // Uma matriz de Duplicidade
+    public static long[][] dadosDup;
     
     // Inicializa o vetor numeros, a matriz de dados, e a interface de usuário.
     public static void main(String[] args) throws IOException {
         executandoUTF();
         numeros = lerCSV();
-        dados = new long[5][15];
+        dadosA = new long[5][15];
+        dadosC = new long[5][15];
+        dadosD = new long[5][15];
+        dadosDup = new long[5][15];
         Menu ui = new Menu();
         ui.init();
     }
@@ -49,6 +60,17 @@ public class Play
         int[] arr = new int[size];
         for (int i = 0; i < size; i++){
             arr[i] = numeros[i];
+        }
+        return arr;
+    }
+    
+    // Gera um vetor do tamanho especificado com números aleatórios.
+    public static int[] gerarVetorAleatorio(int size){
+        int[] arr = new int[size];
+        Random rand = new Random();
+        
+        for (int i = 0; i < size; i++){
+            arr[i] = rand.nextInt();
         }
         return arr;
     }

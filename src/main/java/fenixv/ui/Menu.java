@@ -104,7 +104,7 @@ public class Menu extends javax.swing.JFrame {
             int[] vetor = Play.gerarVetor(idBotaoCapacidade);
             switch (idBotaoAlgoritmo) {
                 case 1 -> {
-                    QuickSort.executar(matriz, idBotaoCapacidade, vetor);
+                    QuickSort.executar(matriz, idBotaoCapacidade, vetor, idTiposDeDados);
                     jLabelNomeResultado.setText("QuickSort");
                 }
                 case 2 -> {
@@ -112,15 +112,15 @@ public class Menu extends javax.swing.JFrame {
                     jLabelNomeResultado.setText("MergeSort");
                 }
                 case 3 -> {
-                    HeapSort.executar(matriz, idBotaoCapacidade, vetor);
+                    HeapSort.executar(matriz, idBotaoCapacidade, vetor, idTiposDeDados);
                     jLabelNomeResultado.setText("HeapSort");
                 }
                 case 4 -> {
-                    TimSort.executar(matriz, idBotaoCapacidade, vetor);
+                    TimSort.executar(matriz, idBotaoCapacidade, vetor, idTiposDeDados);
                     jLabelNomeResultado.setText("TimSort");
                 }
                 case 5 -> {
-                    InsertionSort.executar(matriz, idBotaoCapacidade, vetor);
+                    InsertionSort.executar(matriz, idBotaoCapacidade, vetor, idTiposDeDados);
                     jLabelNomeResultado.setText("InsertionSort");
                 }
             }

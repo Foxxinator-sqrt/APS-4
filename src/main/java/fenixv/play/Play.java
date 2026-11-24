@@ -74,6 +74,49 @@ public class Play
         }
         return arr;
     }
+    
+    // Gera uma quantidade de valores repetidos no vetor
+    public static void gerarDuplicidade(int[] vetor, int percentual) {
+        Random random = new Random();
+        int repetidos = vetor.length * percentual / 100;
+        int unicos = vetor.length - repetidos;
+        int[] valores = new int[unicos];
+        int i = 0;
+        // Preenche o vetor auxiliar com valores únicos
+        while (i < unicos) {
+            valores[i] = i + 1;
+            i++;
+        }
+        // Insere valores repetidos no vetor principal
+        i = 0;
+        while (i < repetidos) {
+            int posicao = random.nextInt(unicos);
+            vetor[i] = valores[posicao];
+            i++;
+        }
+        // Insere os valores únicos restantes
+        i = repetidos;
+        while (i < vetor.length) {
+            vetor[i] = valores[i - repetidos];
+            i++;
+        }
+        // Embaralha os valores do vetor
+        embaralhar(vetor);
+    }
+    // Embaralha os elementos do vetor aleatoriamente
+    public static void embaralhar(int[] vetor) {
+        Random random = new Random();
+        int i = vetor.length - 1;
+
+        while (i > 0) {
+            int posicao = random.nextInt(i + 1);
+            int auxiliar = vetor[i];
+            vetor[i] = vetor[posicao];
+            vetor[posicao] = auxiliar;
+            i--;
+        }
+    }
+    
     // Configura o programa para exibir corretamente caracteres especiais usando UTF-8 de forma manual nas saídas (out) e os erros (err).
     public static void executandoUTF(){
         System.setOut(new PrintStream(new FileOutputStream(FileDescriptor.out), true, StandardCharsets.UTF_8));

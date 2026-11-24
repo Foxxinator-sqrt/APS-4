@@ -1,5 +1,7 @@
 package fenixv.algoritmos;
 
+import fenixv.play.Play;
+
 // 4º DA ORDEM DE EXECUÇÃO (ID NA MATRIZ: 3)
 public class TimSort {
     
@@ -10,14 +12,22 @@ public class TimSort {
     static int movimentacoes = 0; // Variável que armazena a quantidade de movimentações decorrer do método que pode deslocar ou trocar de posições.
     static int comparacoes = 0; // Variável que armazena a quantidade de elementos que são comparados durante a ordenação da lista.
 
-    public static long[][] executar(long[][] matriz, int quantidade, int[] vetor){
+    public static long[][] executar(long[][] matriz, int quantidade, int[] vetor, int id){
 
         movimentacoes = 0;
         comparacoes = 0;
+        
+        // Gera valores aleatório com id = 0 ou duplicidade com id = 3;
+        if (id == 0) {
+            vetor = Play.gerarVetorAleatorio(quantidade);
+        } else if (id == 3) {
+            Play.gerarDuplicidade(vetor, 30);
+        }
+        
         // Iniciando a contagem usando o método nanoTime() em nano segundos.
         long inicio = System.nanoTime();
         // Executando o algoritmo de TimSort.
-        timSort(vetor, vetor.length);
+        timSort(vetor, vetor.length, id);
 
         // Finalizando a contagem do tempo de execução.
         long fim = System.nanoTime();
@@ -59,43 +69,48 @@ public class TimSort {
     }
 
     // Ordena pequenos trechos do vetor usando o método de inserção.
-   // Os elementos maiores são deslocados para a direita até encontrar a posição correta.
-    public static void insercao(int[] v, int inicio, int fim) {
-
-        for (int i = inicio + 1; i <= fim; i++) {
+    // Os elementos maiores são deslocados para a direita até encontrar a posição correta.
+    public static void insercao(int[] v, int inicio, int fim, int id){
+        for(int i = inicio + 1; i <= fim; i++){
             int temporario = v[i]; // Guarda o elemento atual.
             int j = i - 1;
-            // Compara e desloca os elementos maiores.
-            while (j >= inicio) {
+
+            // Compara e desloca os elementos.
+            while(j >= inicio){
                 comparacoes++;
 
-                if (v[j] <= temporario) {
-                    break;
+                if(id == 2){
+                    if(v[j] >= temporario)
+                        break;
+                }else{
+                    if(v[j] <= temporario)
+                        break;
                 }
+
                 v[j + 1] = v[j];
                 movimentacoes++;
                 j--;
             }
-            v[j + 1] = temporario; // Insere o elemento na posição correta.
+
+            v[j + 1] = temporario;
             movimentacoes++;
         }
     }
 
-    // Junta dois trechos já ordenados em um único trecho.
-    // Utiliza vetores auxiliares para comparar e organizar os elementos.
-    public static void mesclar(int[] v, int inicio, int meio, int fim) {
-
+    // Junta dois trechos já ordenados.
+    public static void mesclar(int[] v, int inicio, int meio, int fim, int id){
         int tamanhoEsquerda = meio - inicio + 1;
         int tamanhoDireita = fim - meio;
 
-        int [] esquerda = new int [tamanhoEsquerda];
-        int [] direita = new int[tamanhoDireita];
+        int[] esquerda = new int[tamanhoEsquerda];
+        int[] direita = new int[tamanhoDireita];
 
         // Copia os elementos para os vetores auxiliares.
-        for (int i = 0; i < tamanhoEsquerda; i++) {
+        for(int i = 0; i < tamanhoEsquerda; i++){
             esquerda[i] = v[inicio + i];
         }
-        for (int i = 0; i < tamanhoDireita; i++) {
+
+        for(int i = 0; i < tamanhoDireita; i++){
             direita[i] = v[meio + 1 + i];
         }
 
@@ -103,28 +118,42 @@ public class TimSort {
         int j = 0;
         int k = inicio;
 
-        // Compara os elementos e coloca o menor no vetor original.
-        while (i < tamanhoEsquerda && j < tamanhoDireita) {
+        // Compara os elementos e organiza conforme o ID.
+        while(i < tamanhoEsquerda && j < tamanhoDireita){
             comparacoes++;
 
-            if (esquerda[i] <= direita[j]) {
-                v[k] = esquerda[i];
-                i++;
-            } else {
-                v[k] = direita[j];
-                j++;
+            if(id == 2){
+                if(esquerda[i] >= direita[j]){
+                    v[k] = esquerda[i];
+                    i++;
+                }else{
+                    v[k] = direita[j];
+                    j++;
+                }
+            }else{
+                if(esquerda[i] <= direita[j]){
+                    v[k] = esquerda[i];
+                    i++;
+                }else{
+                    v[k] = direita[j];
+                    j++;
+                }
             }
+
             movimentacoes++;
             k++;
         }
-        // Copia os elementos que sobraram.
-        while (i < tamanhoEsquerda) {
+
+        // Copia os elementos restantes da esquerda.
+        while(i < tamanhoEsquerda){
             v[k] = esquerda[i];
             i++;
             k++;
             movimentacoes++;
         }
-        while (j < tamanhoDireita) {
+
+        // Copia os elementos restantes da direita.
+        while(j < tamanhoDireita){
             v[k] = direita[j];
             j++;
             k++;
@@ -132,25 +161,26 @@ public class TimSort {
         }
     }
 
-    // Executa o TimSort, ordenando pequenos trechos primeiro.
-    // Depois, combina esses trechos até ordenar o vetor inteiro.
-    public static void timSort(int[] v, int tamanho) {
+    // Executa o TimSort.
+    public static void timSort(int[] v, int tamanho, int id){
 
         // Divide o vetor em trechos RUN e ordena cada um por inserção.
         for(int inicio = 0; inicio < tamanho; inicio += RUN){
             int fim = Math.min(inicio + RUN - 1, tamanho - 1);
-            insercao(v, inicio, fim);
+            insercao(v, inicio, fim, id);
         }
-        // Junta os trechos ordenados, aumentando o tamanho a cada etapa.
+
+        // Junta os trechos ordenados.
         for(int tamanhoRun = RUN; tamanhoRun < tamanho; tamanhoRun *= 2){
-            for (int inicio = 0; inicio < tamanho; inicio += 2 * tamanhoRun) {
+            for(int inicio = 0; inicio < tamanho; inicio += 2 * tamanhoRun){
                 int meio = inicio + tamanhoRun - 1;
-                if (meio >= tamanho - 1) {
+
+                if(meio >= tamanho - 1){
                     break;
                 }
 
                 int fim = Math.min(inicio + 2 * tamanhoRun - 1, tamanho - 1);
-                mesclar(v, inicio, meio, fim);
+                mesclar(v, inicio, meio, fim, id);
             }
         }
     }

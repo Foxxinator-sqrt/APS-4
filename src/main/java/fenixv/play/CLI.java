@@ -101,11 +101,11 @@ public class CLI {
             
             // Executa o algoritmo escolhido pela chave para acessar o nome do método algoritmo.
             switch (opcao){
-                case 1 -> QuickSort.executar(matriz, capacidade, vetor);
+                case 1 -> QuickSort.executar(matriz, capacidade, vetor, 1);
                 case 2 -> MergeSort.executar(matriz, capacidade, vetor, 1);
-                case 3 -> HeapSort.executar(matriz, capacidade, vetor);
-                case 4 -> TimSort.executar(matriz, capacidade, vetor);
-                case 5 -> InsertionSort.executar(matriz, capacidade, vetor);
+                case 3 -> HeapSort.executar(matriz, capacidade, vetor, 1);
+                case 4 -> TimSort.executar(matriz, capacidade, vetor, 1);
+                case 5 -> InsertionSort.executar(matriz, capacidade, vetor, 1);
             }
             System.out.print("\nPressione [Enter] para retornar.");
             sc.nextLine();

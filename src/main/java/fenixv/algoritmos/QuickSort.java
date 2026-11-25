@@ -15,7 +15,7 @@ public class QuickSort {
 
         // Gera valores aleatório com id = 0 ou duplicidade com id = 3;
         if (id == 0) {
-            vetor = Play.gerarVetorAleatorio(quantidade);
+            vetor = Play.vetorAleatorio;
         } else if (id == 3) {
             Play.gerarDuplicidade(vetor, 30);
         }
@@ -83,7 +83,7 @@ public class QuickSort {
         for (int i = inicio; i < fim; i++) {
             comparacoes++;
 
-            // ID 2: ordenação decrescente.
+            // ID 2: Ordenação decrescente.
             if (id == 2) {
                 if (vetor[i] >= pivo) {
                     int auxiliar = vetor[i];
@@ -93,7 +93,7 @@ public class QuickSort {
                     movimentacoes++;
                     cont++;
                 }
-            } // Demais IDs: ordenação crescente.
+            } // Ordenação crescente.
             else {
                 if (vetor[i] <= pivo) {
                     int auxiliar = vetor[i];
@@ -110,9 +110,7 @@ public class QuickSort {
         int auxiliar = vetor[cont];
         vetor[cont] = vetor[fim];
         vetor[fim] = auxiliar;
-
         movimentacoes++;
-
         // Divide e ordena as duas partes do vetor.
         quickSort(vetor, inicio, cont - 1, id);
         quickSort(vetor, cont + 1, fim, id);

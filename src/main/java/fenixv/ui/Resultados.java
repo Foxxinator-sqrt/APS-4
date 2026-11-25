@@ -99,14 +99,22 @@ public class Resultados extends javax.swing.JFrame {
     
     // Atualiza a barra de progresso, especificada por id, para exibir o tempo de um algoritmo.
     private void atualizarBarra(int id, double valor, int capacidade){
-        if(capacidade >= 3) capacidade *= 50000;
-        else capacidade *= 4000;
-        
-        barras[id].setMaximum(capacidade);
-        barras[id].setValue((int) (valor * 1000));
+        int escala = 10000;
+        // Define o limite máximo da barra conforme a capacidade.
+        if(capacidade >= 3){
+            barras[id].setMaximum(escala);
+        }else{
+            barras[id].setMaximum(escala);
+        }
+        // Converte o tempo para uma escala visual.
+        int progresso = (int) (valor * 1000);
+        // Impede valores fora dos limites da barra.
+        progresso = Math.max(0, Math.min(progresso, escala));
+        barras[id].setValue(progresso);
         barras[id].setStringPainted(true);
-        barras[id].setString("Tempo: " + String.format("%.3fms%n", valor));
+        barras[id].setString("Tempo: " + String.format("%.3fms", valor));
     }
+
     
     // Limpa o valor previo da barra de progresso especificada por id.
     private void resetarBarra(int id, double valor){
@@ -716,25 +724,10 @@ public class Resultados extends javax.swing.JFrame {
         this.idCapacidade = "jButton1000000";
     }//GEN-LAST:event_jButton1000000ActionPerformed
 
+    // Garante que, quando selecionar tipo, vai ativar o evento automaticamente.
     private void jComboBoxTiposDeDadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxTiposDeDadosActionPerformed
          idTiposDeDados = jComboBoxTiposDeDados.getSelectedIndex();
-        javax.swing.JButton botaoTipo = jButton1000;
-        if(idCapacidade.equals("jButton1000")){
-            botaoTipo = jButton1000;
-        }
-        else if(idCapacidade.equals("jButton10000")){
-            botaoTipo = jButton10000;
-        }
-        else if(idCapacidade.equals("jButton100000")){
-            botaoTipo = jButton100000;
-        }
-        else if(idCapacidade.equals("jButton500000")){
-            botaoTipo = jButton500000;
-        }
-        else if(idCapacidade.equals("jButton1000000")){
-            botaoTipo = jButton1000000;
-        }
-        selecionarBotaoCapacidade(botaoTipo, this.idBotaoCapacidade, this.idTiposDeDados);
+        jButton1000.doClick();
     }//GEN-LAST:event_jComboBoxTiposDeDadosActionPerformed
 
     public static void main(String args[]){

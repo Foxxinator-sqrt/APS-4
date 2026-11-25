@@ -16,7 +16,7 @@ public class InsertionSort {
 
         // Gera valores aleatório com id = 0 ou duplicidade com id = 3;
         if (id == 0) {
-            vetor = Play.gerarVetorAleatorio(quantidade);
+            vetor = Play.vetorAleatorio;
         } else if (id == 3) {
             Play.gerarDuplicidade(vetor, 30);
         }

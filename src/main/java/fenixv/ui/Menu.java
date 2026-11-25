@@ -13,16 +13,19 @@ public class Menu extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         // O ícone personalizado aparece na janela principal do sistema e também na segunda janela Resultados.
         setIconImage(new javax.swing.ImageIcon(getClass().getResource("/imagens/icone.png")).getImage());
-
         /* Se o usuário esquecer de selecionar o algoritmo e/ou a capacidade, a mensagem de erro 
         deve aparecer na interface gráfica, avisando o que está faltando.*/
         // Se ele selecionar tudo corretamente, a mensagem deve ficar escondida novamente.
         jLabelMensagemErro.setVisible(false);
     }
 
+    // Essas variáveis garantem que o SortBench funcione a cada escolha do usuário pelo ID.
     private int idBotaoAlgoritmo = 0;
     private int idBotaoCapacidade = 0;
     private int idTiposDeDados = 0;
+    // È para que o método na class play rode uma vez quando a interface é executado.
+    private int variavelUnico = 1;
+    // Essa matriz salva as informações quando o algortimo é executado.
     private long[][] matriz;
 
     /*  Esse método é usado por todos os botões de algoritmo.
@@ -83,6 +86,10 @@ public class Menu extends javax.swing.JFrame {
         if (idBotaoAlgoritmo != 0 && idBotaoCapacidade != 0) {
             jLabelMensagemErro.setVisible(false);
             
+            if(variavelUnico == 1){
+                Play.gerarVetorAleatorio(idBotaoCapacidade);
+                variavelUnico--;
+            }  
             switch (idTiposDeDados) {
                 case 0:
                     matriz = Play.dadosA;
@@ -203,6 +210,7 @@ public class Menu extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        buttonGroupExecutar = new javax.swing.ButtonGroup();
         PainelAlgoritmos = new javax.swing.JPanel();
         TituloMenu = new javax.swing.JLabel();
         QuickSortLabel = new javax.swing.JLabel();
@@ -249,7 +257,6 @@ public class Menu extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Menu Principal");
         setBackground(new java.awt.Color(255, 255, 255));
-        setMaximumSize(new java.awt.Dimension(640, 460));
         setName(""); // NOI18N
         setResizable(false);
 
@@ -433,7 +440,7 @@ public class Menu extends javax.swing.JFrame {
         PainelAlgoritmosLayout.setVerticalGroup(
             PainelAlgoritmosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PainelAlgoritmosLayout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(16, 16, 16)
                 .addComponent(TituloMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(8, 8, 8)
                 .addGroup(PainelAlgoritmosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -467,11 +474,11 @@ public class Menu extends javax.swing.JFrame {
                     .addComponent(jButton100000, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton500000, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton1000000, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(PainelAlgoritmosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jComboBoxTiposDeDados, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(TiposDeDados, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(17, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(PainelAlgoritmosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(TiposDeDados, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jComboBoxTiposDeDados, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(23, Short.MAX_VALUE))
         );
 
         jPanelResultados.setBackground(new java.awt.Color(255, 255, 255));
@@ -633,9 +640,9 @@ public class Menu extends javax.swing.JFrame {
                     .addComponent(jButtonCancelar))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jPanelResultadosAlgoritmo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 38, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabelMensagemErro)
-                .addContainerGap())
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -645,25 +652,25 @@ public class Menu extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanelResultados, javax.swing.GroupLayout.DEFAULT_SIZE, 628, Short.MAX_VALUE)
-                    .addComponent(PainelAlgoritmos, javax.swing.GroupLayout.DEFAULT_SIZE, 628, Short.MAX_VALUE))
+                    .addComponent(PainelAlgoritmos, javax.swing.GroupLayout.DEFAULT_SIZE, 628, Short.MAX_VALUE)
+                    .addComponent(jPanelResultados, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 628, Short.MAX_VALUE))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(PainelAlgoritmos, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(PainelAlgoritmos, javax.swing.GroupLayout.PREFERRED_SIZE, 249, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanelResultados, javax.swing.GroupLayout.PREFERRED_SIZE, 233, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(8, 8, 8))
+                .addComponent(jPanelResultados, javax.swing.GroupLayout.DEFAULT_SIZE, 207, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     // Eventos dos botões, responsáveis por executar cada ação.
-    // Cada bbotão tem seu próprio id.
+    // Cada botão tem seu próprio id definido.
     private void jButtonQuickSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonQuickSortActionPerformed
         selecionarBotaoAlgoritimos(jButtonQuickSort, 1);
     }//GEN-LAST:event_jButtonQuickSortActionPerformed
@@ -717,11 +724,16 @@ public class Menu extends javax.swing.JFrame {
     private void jButtonCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCancelarActionPerformed
         executarCancelar();
     }//GEN-LAST:event_jButtonCancelarActionPerformed
-
+    // Esse método jComboBox é ativado quando selecinar aleatório e depois executa.
     private void jComboBoxTiposDeDadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxTiposDeDadosActionPerformed
         this.idTiposDeDados = jComboBoxTiposDeDados.getSelectedIndex();
+        if(idTiposDeDados == 0){
+            Play.gerarVetorAleatorio(idBotaoCapacidade);
+        }
+        
     }//GEN-LAST:event_jComboBoxTiposDeDadosActionPerformed
 
+    
     public static void init() throws IOException {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
@@ -759,6 +771,7 @@ public class Menu extends javax.swing.JFrame {
     private javax.swing.JLabel TiposDeDados;
     private javax.swing.JLabel TituloCapacidade;
     private javax.swing.JLabel TituloMenu;
+    private javax.swing.ButtonGroup buttonGroupExecutar;
     private javax.swing.JButton jButton1000;
     private javax.swing.JButton jButton10000;
     private javax.swing.JButton jButton100000;

@@ -13,6 +13,7 @@ import java.util.Random;
 
 public class Play
 {
+    // Vetor números vai amazenar os mesmos números no CSV.
     public static int[] numeros;
     // Uma matriz de Aleatório
     public static long[][] dadosA;
@@ -22,6 +23,11 @@ public class Play
     public static long[][] dadosD;
     // Uma matriz de Duplicidade
     public static long[][] dadosDup;
+    // Esse vetor é exclusivo para aleatório que vai amazenar os mesmos valores.
+    public static int[] vetorAleatorio;
+    // Esse vetor é exclusivo para duplicidade que vai amazenar os mesmos valores.
+    public static int[] vetorDuplicidade;
+    
     
     // Inicializa o vetor numeros, a matriz de dados, e a interface de usuário.
     public static void main(String[] args) throws IOException {
@@ -65,14 +71,14 @@ public class Play
     }
     
     // Gera um vetor do tamanho especificado com números aleatórios.
-    public static int[] gerarVetorAleatorio(int size){
-        int[] arr = new int[size];
+    public static void gerarVetorAleatorio(int size){
+        int[] array = new int[size];
         Random rand = new Random();
         
         for (int i = 0; i < size; i++){
-            arr[i] = rand.nextInt();
+            array[i] = rand.nextInt();
         }
-        return arr;
+        vetorAleatorio = array;
     }
     
     // Gera uma quantidade de valores repetidos no vetor

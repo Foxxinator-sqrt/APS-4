@@ -1,7 +1,5 @@
 package fenixv.algoritmos;
 
-import fenixv.play.Play;
-
 // 3º DA ORDEM DE EXECUÇÃO (ID NA MATRIZ: 2)
 public class HeapSort {
 
@@ -11,13 +9,6 @@ public class HeapSort {
     public static long[][] executar(long[][] matriz, int quantidade, int[] vetor, int id) {
         movimentacoes = 0;
         comparacoes = 0;
-
-        // Gera valores aleatório com id = 0 ou duplicidade com id = 3;
-        if (id == 0) {
-            vetor = Play.vetorAleatorio;
-        } else if (id == 3) {
-            Play.gerarDuplicidade(vetor, 30);
-        }
 
         // Grava-se o tempo atual, em nanosegundos, antês e após a execução do algoritmo, para que seja calculada o tem
         long inicio = System.nanoTime();

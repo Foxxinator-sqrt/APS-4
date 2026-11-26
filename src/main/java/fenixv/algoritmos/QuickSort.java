@@ -1,7 +1,5 @@
 package fenixv.algoritmos;
 
-import fenixv.play.Play;
-
 // 1º DA ORDEM DE EXECUÇÃO (ID NA MATRIZ: 0)
 public class QuickSort {
 
@@ -12,13 +10,6 @@ public class QuickSort {
     public static long[][] executar(long[][] matriz, int quantidade, int[] vetor, int id) {
         movimentacoes = 0;
         comparacoes = 0;
-
-        // Gera valores aleatório com id = 0 ou duplicidade com id = 3;
-        if (id == 0) {
-            vetor = Play.vetorAleatorio;
-        } else if (id == 3) {
-            Play.gerarDuplicidade(vetor, 30);
-        }
 
         // Iniciando a contagem usando o método nanoTime() em nano segundos.
         long inicio = System.nanoTime();
@@ -66,53 +57,80 @@ public class QuickSort {
         // Retorna a matriz contendo os resultados do algoritmo pelo os números de elementos definidos.
         return matriz;
     }
-
+    
     public static void quickSort(int[] vetor, int inicio, int fim, int id) {
+        while (inicio < fim) {
 
-        // Verifica se o início é maior ou igual ao fim.
-        if (inicio >= fim) {
-            return;
-        }
+            // Define o valor do meio do vetor como pivô.
+            int pivo = vetor[inicio + (fim - inicio) / 2];
 
-        // Define o último valor do vetor como pivô.
-        int pivo = vetor[fim];
-        // Define a posição inicial para os valores menores ou maiores.
-        int cont = inicio;
+            // Define os limites para separar os valores.
+            int menor = inicio;
+            int atual = inicio;
+            int maior = fim;
 
-        // Percorre todos os valores até antes do pivô.
-        for (int i = inicio; i < fim; i++) {
-            comparacoes++;
+            // Percorre o vetor separando os valores menores, iguais e maiores que o pivô.
+            while (atual <= maior) {
+                comparacoes++;
 
-            // ID 2: Ordenação decrescente.
-            if (id == 2) {
-                if (vetor[i] >= pivo) {
-                    int auxiliar = vetor[i];
-                    vetor[i] = vetor[cont];
-                    vetor[cont] = auxiliar;
+                // Ordenação decrescente.
+                if (id == 2) {
+                    if (vetor[atual] > pivo) {
+                        int auxiliar = vetor[atual];
+                        vetor[atual] = vetor[menor];
+                        vetor[menor] = auxiliar;
 
-                    movimentacoes++;
-                    cont++;
-                }
-            } // Ordenação crescente.
-            else {
-                if (vetor[i] <= pivo) {
-                    int auxiliar = vetor[i];
-                    vetor[i] = vetor[cont];
-                    vetor[cont] = auxiliar;
+                        movimentacoes++;
+                        menor++;
+                        atual++;
+                    } else {
+                        comparacoes++;
 
-                    movimentacoes++;
-                    cont++;
+                        if (vetor[atual] < pivo) {
+                            int auxiliar = vetor[atual];
+                            vetor[atual] = vetor[maior];
+                            vetor[maior] = auxiliar;
+
+                            movimentacoes++;
+                            maior--;
+                        } else {
+                            atual++;
+                        }
+                    }
+                } // Ordenação crescente.
+                else {
+                    if (vetor[atual] < pivo) {
+                        int auxiliar = vetor[atual];
+                        vetor[atual] = vetor[menor];
+                        vetor[menor] = auxiliar;
+
+                        movimentacoes++;
+                        menor++;
+                        atual++;
+                    } else {
+                        comparacoes++;
+
+                        if (vetor[atual] > pivo) {
+                            int auxiliar = vetor[atual];
+                            vetor[atual] = vetor[maior];
+                            vetor[maior] = auxiliar;
+
+                            movimentacoes++;
+                            maior--;
+                        } else {
+                            atual++;
+                        }
+                    }
                 }
             }
+            // Ordena primeiro a menor parte para evitar excesso de chamadas recursivas.
+            if (menor - inicio < fim - maior) {
+                quickSort(vetor, inicio, menor - 1, id);
+                inicio = maior + 1;
+            } else {
+                quickSort(vetor, maior + 1, fim, id);
+                fim = menor - 1;
+            }
         }
-
-        // Coloca o pivô na posição correta.
-        int auxiliar = vetor[cont];
-        vetor[cont] = vetor[fim];
-        vetor[fim] = auxiliar;
-        movimentacoes++;
-        // Divide e ordena as duas partes do vetor.
-        quickSort(vetor, inicio, cont - 1, id);
-        quickSort(vetor, cont + 1, fim, id);
     }
 }

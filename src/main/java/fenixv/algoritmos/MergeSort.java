@@ -1,7 +1,5 @@
 package fenixv.algoritmos;
 
-import fenixv.play.Play;
-
 public class MergeSort {
 
     // As variaveis garantem o resultado no final da classe algoritmo.
@@ -12,13 +10,6 @@ public class MergeSort {
     public static long[][] executar(long[][] matriz, int quantidade, int[] vetor, int id) {
         movimentacoes = 0;
         comparacoes = 0;
-
-        // Gera valores aleatório com id = 0 ou duplicidade com id = 3;
-        if (id == 0) {
-            vetor = Play.vetorAleatorio;
-        } else if (id == 3) {
-            Play.gerarDuplicidade(vetor, 30);
-        }
 
         int[] listaInicial = vetor.clone();
 

@@ -1,7 +1,5 @@
 package fenixv.algoritmos;
 
-import fenixv.play.Play;
-
 // 5º DA ORDEM DE EXECUÇÃO (ID NA MATRIZ: 4)
 public class InsertionSort {
 
@@ -13,13 +11,6 @@ public class InsertionSort {
 
         movimentacoes = 0;
         comparacoes = 0;
-
-        // Gera valores aleatório com id = 0 ou duplicidade com id = 3;
-        if (id == 0) {
-            vetor = Play.vetorAleatorio;
-        } else if (id == 3) {
-            Play.gerarDuplicidade(vetor, 30);
-        }
 
         // Iniciando a contagem usando o método nanoTime() em nano segundos.
         long inicio = System.nanoTime();

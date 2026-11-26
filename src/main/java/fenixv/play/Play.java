@@ -74,16 +74,23 @@ public class Play
     public static void gerarVetorAleatorio(int size){
         int[] array = new int[size];
         Random rand = new Random();
-        
-        for (int i = 0; i < size; i++){
+
+        for(int i = 0; i < size; i++){
             array[i] = rand.nextInt();
         }
+
         vetorAleatorio = array;
     }
     
+    // Gera um vetor de duplicidade do tamanho especificado e salva seus valores.
+    public static void gerarVetorDuplicidade(int size) {
+        int[] array = new int[size];
+        gerarVetorDuplicidade(array, 30);
+    }
+    
     // Gera uma quantidade de valores repetidos no vetor
-    public static void gerarDuplicidade(int[] vetor, int percentual) {
-        Random random = new Random();
+    public static void gerarVetorDuplicidade(int[] vetor, int percentual) {
+        Random rand = new Random();
         int repetidos = vetor.length * percentual / 100;
         int unicos = vetor.length - repetidos;
         int[] valores = new int[unicos];
@@ -96,7 +103,7 @@ public class Play
         // Insere valores repetidos no vetor principal
         i = 0;
         while (i < repetidos) {
-            int posicao = random.nextInt(unicos);
+            int posicao = rand.nextInt(unicos);
             vetor[i] = valores[posicao];
             i++;
         }
@@ -108,14 +115,15 @@ public class Play
         }
         // Embaralha os valores do vetor
         embaralhar(vetor);
+        vetorDuplicidade = vetor;
     }
     // Embaralha os elementos do vetor aleatoriamente
     public static void embaralhar(int[] vetor) {
-        Random random = new Random();
+        Random rand = new Random();
         int i = vetor.length - 1;
 
         while (i > 0) {
-            int posicao = random.nextInt(i + 1);
+            int posicao = rand.nextInt(i + 1);
             int auxiliar = vetor[i];
             vetor[i] = vetor[posicao];
             vetor[posicao] = auxiliar;

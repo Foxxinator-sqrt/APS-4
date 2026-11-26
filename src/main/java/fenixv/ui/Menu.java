@@ -3,6 +3,7 @@ package fenixv.ui;
 import fenixv.algoritmos.*;
 import fenixv.play.Play;
 import java.io.IOException;
+import java.util.Arrays;
 
 public class Menu extends javax.swing.JFrame {
 
@@ -13,6 +14,8 @@ public class Menu extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         // O ícone personalizado aparece na janela principal do sistema e também na segunda janela Resultados.
         setIconImage(new javax.swing.ImageIcon(getClass().getResource("/imagens/icone.png")).getImage());
+        // Serve para ter os valores Aleatórios com interface rodando pela primeira vez.
+        Play.gerarVetorAleatorio(1000000);
         /* Se o usuário esquecer de selecionar o algoritmo e/ou a capacidade, a mensagem de erro 
         deve aparecer na interface gráfica, avisando o que está faltando.*/
         // Se ele selecionar tudo corretamente, a mensagem deve ficar escondida novamente.
@@ -23,8 +26,6 @@ public class Menu extends javax.swing.JFrame {
     private int idBotaoAlgoritmo = 0;
     private int idBotaoCapacidade = 0;
     private int idTiposDeDados = 0;
-    // È para que o método na class play rode uma vez quando a interface é executado.
-    private int variavelUnico = 1;
     // Essa matriz salva as informações quando o algortimo é executado.
     private long[][] matriz;
 
@@ -54,6 +55,13 @@ public class Menu extends javax.swing.JFrame {
     public void selecionarBotaoCapacidade(javax.swing.JButton botaoSelecionado, int idBotaoCapacidade) {
         java.awt.Color corPadrao = new java.awt.Color(255, 255, 255);
         java.awt.Color corSelecionado = new java.awt.Color(0, 180, 80);
+        
+        if(idTiposDeDados == 0){
+            Play.gerarVetorAleatorio(this.idBotaoCapacidade);
+        }
+        else if(idTiposDeDados == 3){
+            Play.gerarVetorDuplicidade(this.idBotaoCapacidade);
+        }
 
         jButton1000.setBackground(corPadrao);
         jButton10000.setBackground(corPadrao);
@@ -76,6 +84,9 @@ public class Menu extends javax.swing.JFrame {
 
         botaoSelecionado.setBackground(corSelecionado);
         this.idBotaoCapacidade = idBotaoCapacidade;
+        if(idTiposDeDados == 0){
+            Play.gerarVetorAleatorio(this.idBotaoCapacidade);
+        }
     }
 
     /*  Método chamado quando o botão "Run" é pressionado.
@@ -85,11 +96,7 @@ public class Menu extends javax.swing.JFrame {
     public void executarRun(int idBotaoAlgoritmo, int idBotaoCapacidade, int idTiposDeDados) {
         if (idBotaoAlgoritmo != 0 && idBotaoCapacidade != 0) {
             jLabelMensagemErro.setVisible(false);
-            
-            if(variavelUnico == 1){
-                Play.gerarVetorAleatorio(idBotaoCapacidade);
-                variavelUnico--;
-            }  
+             
             switch (idTiposDeDados) {
                 case 0:
                     matriz = Play.dadosA;
@@ -108,7 +115,23 @@ public class Menu extends javax.swing.JFrame {
             }
 
             // Executa o algoritmo selecionado pelo usuário.
-            int[] vetor = Play.gerarVetor(idBotaoCapacidade);
+            // Também garante que os números sejam os mesmos para cada algoritmo.
+            int[] vetor;
+            if(idTiposDeDados == 0){
+                if(Play.vetorAleatorio == null || Play.vetorAleatorio.length != idBotaoCapacidade){
+                    Play.gerarVetorAleatorio(idBotaoCapacidade);
+                }
+                vetor = Arrays.copyOf(Play.vetorAleatorio, idBotaoCapacidade);
+            }
+            else if(idTiposDeDados == 3){
+                if(Play.vetorDuplicidade == null || Play.vetorDuplicidade.length != idBotaoCapacidade){
+                    Play.gerarVetorDuplicidade(idBotaoCapacidade);
+                }
+                vetor = Arrays.copyOf(Play.vetorDuplicidade, idBotaoCapacidade);
+            }
+            else{
+                vetor = Play.gerarVetor(idBotaoCapacidade);
+            }
             switch (idBotaoAlgoritmo) {
                 case 1 -> {
                     QuickSort.executar(matriz, idBotaoCapacidade, vetor, idTiposDeDados);
@@ -210,7 +233,6 @@ public class Menu extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        buttonGroupExecutar = new javax.swing.ButtonGroup();
         PainelAlgoritmos = new javax.swing.JPanel();
         TituloMenu = new javax.swing.JLabel();
         QuickSortLabel = new javax.swing.JLabel();
@@ -725,15 +747,19 @@ public class Menu extends javax.swing.JFrame {
         executarCancelar();
     }//GEN-LAST:event_jButtonCancelarActionPerformed
     // Esse método jComboBox é ativado quando selecinar aleatório e depois executa.
+    // Também os valores são atualizados para aleatório e duplicidade.
     private void jComboBoxTiposDeDadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxTiposDeDadosActionPerformed
         this.idTiposDeDados = jComboBoxTiposDeDados.getSelectedIndex();
-        if(idTiposDeDados == 0){
-            Play.gerarVetorAleatorio(idBotaoCapacidade);
+        if(idBotaoCapacidade != 0){
+            if(idTiposDeDados == 0){
+                Play.gerarVetorAleatorio(idBotaoCapacidade);
+            }
+            else if(idTiposDeDados == 3){
+                Play.gerarVetorDuplicidade(idBotaoCapacidade);
+            }
         }
-        
     }//GEN-LAST:event_jComboBoxTiposDeDadosActionPerformed
 
-    
     public static void init() throws IOException {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
@@ -771,7 +797,6 @@ public class Menu extends javax.swing.JFrame {
     private javax.swing.JLabel TiposDeDados;
     private javax.swing.JLabel TituloCapacidade;
     private javax.swing.JLabel TituloMenu;
-    private javax.swing.ButtonGroup buttonGroupExecutar;
     private javax.swing.JButton jButton1000;
     private javax.swing.JButton jButton10000;
     private javax.swing.JButton jButton100000;

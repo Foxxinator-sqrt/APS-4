@@ -1,7 +1,5 @@
 package fenixv.algoritmos;
 
-import fenixv.play.Play;
-
 // 4º DA ORDEM DE EXECUÇÃO (ID NA MATRIZ: 3)
 public class TimSort {
     
@@ -16,13 +14,6 @@ public class TimSort {
 
         movimentacoes = 0;
         comparacoes = 0;
-        
-        // Gera valores aleatório com id = 0 ou duplicidade com id = 3;
-        if (id == 0) {
-            vetor = Play.vetorAleatorio;
-        } else if (id == 3) {
-            Play.gerarDuplicidade(vetor, 30);
-        }
         
         // Iniciando a contagem usando o método nanoTime() em nano segundos.
         long inicio = System.nanoTime();
@@ -121,7 +112,7 @@ public class TimSort {
         // Compara os elementos e organiza conforme o ID.
         while(i < tamanhoEsquerda && j < tamanhoDireita){
             comparacoes++;
-
+            // Ordenação decrescente.
             if(id == 2){
                 if(esquerda[i] >= direita[j]){
                     v[k] = esquerda[i];
@@ -130,7 +121,9 @@ public class TimSort {
                     v[k] = direita[j];
                     j++;
                 }
-            }else{
+            }
+            // Ordenação crescente.
+            else{
                 if(esquerda[i] <= direita[j]){
                     v[k] = esquerda[i];
                     i++;

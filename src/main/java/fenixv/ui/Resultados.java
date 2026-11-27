@@ -99,11 +99,21 @@ public class Resultados extends javax.swing.JFrame {
     
     // Atualiza a barra de progresso, especificada por id, para exibir o tempo de um algoritmo.
     private void atualizarBarra(int id, double valor, int capacidade){
-        int escala = 10000;
+        int escala = 5000;
         // Define o limite máximo da barra conforme a capacidade.
-        if(capacidade >= 3){
+        if(capacidade == 3){
+            escala *= 7;
             barras[id].setMaximum(escala);
-        }else{
+        }
+        else if(capacidade == 4){
+            escala *= 15;
+            barras[id].setMaximum(escala);
+        }
+        else if(capacidade == 5){
+            escala *= 30;
+            barras[id].setMaximum(escala);
+        }
+        else{
             barras[id].setMaximum(escala);
         }
         // Converte o tempo para uma escala visual.

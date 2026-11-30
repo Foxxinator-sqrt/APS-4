@@ -61,8 +61,8 @@ public class QuickSort {
     public static void quickSort(int[] vetor, int inicio, int fim, int id) {
         while (inicio < fim) {
 
-            // Define o valor do meio do vetor como pivô.
-            int pivo = vetor[inicio + (fim - inicio) / 2];
+            // Define o valor do final do vetor como pivô.
+            int pivo = vetor[fim];
 
             // Define os limites para separar os valores.
             int menor = inicio;
